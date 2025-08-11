@@ -1,0 +1,13 @@
+{
+  "name": "my-portfolio-repository",
+  "version": "1.0.0",
+  "description": "Tests for my portfolio.",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^24.2.1"
+  }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corey Aikman - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark-mode {
+            background-color: #0d0d0d;
+            color: #d1d5db;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            background-color: #2c2c2c;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-embed-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #000;
+        }
+
+        .project-embed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: #2c2c2c;
+            border-radius: 1rem;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+    <!-- Header -->
+    <header class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-gray-100">Corey Aikman</h1>
+        <nav>
+            <a href="#about" class="text-gray-400 hover:text-gray-100 transition duration-300 px-3">About</a>
+            <a href="#projects" class="text-gray-400 hover:text-gray-100 transition duration-300 px-3">Projects</a>
+            <a href="#contact" class="text-gray-400 hover:text-gray-100 transition duration-300 px-3">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-6 py-24 text-center">
+        <h2 class="text-5xl font-extrabold text-gray-100 mb-4">Hello, I'm Corey.</h2>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">A software developer passionate about building
+            innovative and elegant web applications. Explore my work below!</p>
+        <div class="mt-8">
+            <a href="#projects"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                View My Projects
+            </a>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container mx-auto px-6 py-12">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">My Work</h2>
+
+        <!-- Project Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button class="filter-button bg-gray-700 text-white py-2 px-6 rounded-full hover:bg-blue-600 transition duration-300" data-filter="all">All</button>
+            <button class="filter-button bg-gray-700 text-white py-2 px-6 rounded-full hover:bg-blue-600 transition duration-300" data-filter="web-app">Web Apps</button>
+            <button class="filter-button bg-gray-700 text-white py-2 px-6 rounded-full hover:bg-blue-600 transition duration-300" data-filter="data-science">Data Science</button>
+            <button class="filter-button bg-gray-700 text-white py-2 px-6 rounded-full hover:bg-blue-600 transition duration-300" data-filter="games">Games</button>
+            <button class="generate-idea-button bg-blue-600 text-white py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">
+                Generate Project Idea
+            </button>
+        </div>
+
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project Card 1 (Web App) -->
+            <div class="project-card" data-category="web-app" data-embed-url="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                <div class="project-embed-container">
+                    <iframe class="project-embed" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Interactive Dashboard</h3>
+                    <p class="project-description text-gray-400">
+                        A real-time dashboard for monitoring website traffic and user engagement.
+                    </p>
+                    <button class="expand-description-button mt-4 bg-gray-700 text-white text-sm py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
+                        Expand Description
+                    </button>
+                </div>
+            </div>
+
+            <!-- Project Card 2 (Data Science) -->
+            <div class="project-card" data-category="data-science" data-embed-url="https://www.youtube.com/embed/I7f35bJ158Q">
+                <div class="project-embed-container">
+                    <iframe class="project-embed" src="https://www.youtube.com/embed/I7f35bJ158Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Machine Learning Model</h3>
+                    <p class="project-description text-gray-400">
+                        A predictive model for stock market trends using historical data analysis.
+                    </p>
+                    <button class="expand-description-button mt-4 bg-gray-700 text-white text-sm py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
+                        Expand Description
+                    </button>
+                </div>
+            </div>
+
+            <!-- Project Card 3 (Games) -->
+            <div class="project-card" data-category="games" data-embed-url="https://www.youtube.com/embed/L1Z2z1aW6F8">
+                <div class="project-embed-container">
+                    <iframe class="project-embed" src="https://www.youtube.com/embed/L1Z2z1aW6F8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">2D Puzzle Game</h3>
+                    <p class="project-description text-gray-400">
+                        A browser-based puzzle game built with pure JavaScript.
+                    </p>
+                    <button class="expand-description-button mt-4 bg-gray-700 text-white text-sm py-2 px-4 rounded-full hover:bg-blue-600 transition duration-300">
+                        Expand Description
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="container mx-auto px-6 py-12">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-100">About Me</h2>
+        <div class="flex flex-col md:flex-row items-center md:space-x-8">
+            <div class="md:w-1/3 mb-6 md:mb-0">
+                <img src="https://placehold.co/400x400/2c2c2c/e0e0e0?text=Profile+Pic" alt="Profile Picture"
+                    class="rounded-full w-full h-auto object-cover border-4 border-gray-700">
+            </div>
+            <div class="md:w-2/3 text-lg text-gray-400">
+                <p class="mb-4">
+                    Hello! My name is Corey Aikman, and I am a passionate software developer with a knack for creating clean and efficient code. I specialize in front-end development, with a strong focus on building user-friendly and responsive web applications. My journey into programming began with a curiosity for how websites work, which quickly grew into a passion for building and creating.
+                </p>
+                <p>
+                    I have experience with a range of technologies, including HTML, CSS, JavaScript, and various frameworks. I love solving complex problems and am always eager to learn new technologies to improve my skills.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container mx-auto px-6 py-12 text-center">
+        <h2 class="text-4xl font-bold mb-8 text-gray-100">Get In Touch</h2>
+        <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+            I'm always open to new opportunities and collaborations. Feel free to reach out to me!
+        </p>
+        <div class="flex justify-center space-x-6">
+            <a href="mailto:youremail@example.com"
+                class="bg-gray-700 hover:bg-blue-600 text-white p-4 rounded-full transition duration-300">
+                <i class="fa fa-envelope fa-2x"></i>
+            </a>
+            <a href="https://github.com/yourusername" target="_blank"
+                class="bg-gray-700 hover:bg-blue-600 text-white p-4 rounded-full transition duration-300">
+                <i class="fab fa-github fa-2x"></i>
+            </a>
+            <a href="https://linkedin.com/in/yourusername" target="_blank"
+                class="bg-gray-700 hover:bg-blue-600 text-white p-4 rounded-full transition duration-300">
+                <i class="fab fa-linkedin fa-2x"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-center py-4">
+        <p class="text-gray-400 text-sm">&copy; 2024 Corey Aikman. All rights reserved.</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="project-idea-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Project Idea Generator</h3>
+            <p id="idea-text" class="text-gray-400 mb-4">Click the button below to get a new project idea!</p>
+            <button id="get-idea-button" class="bg-blue-600 text-white py-2 px-6 rounded-full hover:bg-blue-700 transition duration-300">
+                Get an Idea
+            </button>
+            <button id="close-idea-modal" class="absolute top-4 right-4 text-gray-500 hover:text-white">&times;</button>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full border-4 border-t-4 border-gray-200 border-t-blue-600 animate-spin"></div>
+            <p class="mt-4 text-white">Generating...</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const expandDescriptionButtons = document.querySelectorAll('.expand-description-button');
+            const projectIdeaModal = document.getElementById('project-idea-modal');
+            const generateIdeaButton = document.querySelector('.generate-idea-button');
+            const getIdeaButton = document.getElementById('get-idea-button');
+            const closeIdeaModalButton = document.getElementById('close-idea-modal');
+            const ideaText = document.getElementById('idea-text');
+            const filterButtons = document.querySelectorAll('.filter-button');
+            const projectCards = document.querySelectorAll('.project-card');
+            const loadingIndicator = document.getElementById('loading-indicator');
+
+            // --- API Functions ---
+            async function callGeminiApi(prompt) {
+                loadingIndicator.classList.remove('hidden');
+                try {
+                    const chatHistory = [];
+                    chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                    const payload = { contents: chatHistory };
+                    const apiKey = ""
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Invalid API response structure');
+                    }
+                } catch (error) {
+                    console.error('API call failed:', error);
+                    return 'Failed to generate content. Please try again.';
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            }
+
+            // --- Event Listeners ---
+            expandDescriptionButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const projectCard = button.closest('.project-card');
+                    const projectTitle = projectCard.querySelector('h3').textContent;
+                    const projectDescription = projectCard.querySelector('.project-description');
+
+                    const prompt = `Write a compelling, professional, and detailed description for a project titled "${projectTitle}". The initial description is: "${projectDescription.textContent}". Elaborate on its features, technologies used, and its purpose. Keep it under 150 words.`;
+
+                    const newDescription = await callGeminiApi(prompt);
+                    projectDescription.textContent = newDescription;
+                    button.style.display = 'none'; // Hide button after expansion
+                });
+            });
+
+            generateIdeaButton.addEventListener('click', () => {
+                projectIdeaModal.classList.add('open');
+            });
+
+            closeIdeaModalButton.addEventListener('click', () => {
+                projectIdeaModal.classList.remove('open');
+                ideaText.textContent = 'Click the button below to get a new project idea!';
+            });
+
+            getIdeaButton.addEventListener('click', async () => {
+                const prompt = "Generate a creative and unique project idea for a software developer. The idea should be for a modern web application or game and include a brief, exciting summary. Keep it under 100 words.";
+                const newIdea = await callGeminiApi(prompt);
+                ideaText.textContent = newIdea;
+            });
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
